@@ -1,0 +1,49 @@
+# Skill 4: Spring Dependency Injection – Constructor & Setter Injection
+
+## Overview
+Demonstrates Spring IoC Container with both Constructor Injection and Setter Injection using XML configuration (applicationContext.xml).
+
+## Tech Stack
+- Java 11, Spring Framework 5.3.30, Maven
+
+## Project Structure
+```
+src/main/java/com/klu/
+├── Course.java          - Bean using Constructor Injection
+├── Student.java         - Bean using both Constructor & Setter Injection
+└── App.java             - Entry point
+src/main/resources/
+└── applicationContext.xml - Spring bean definitions
+```
+
+## Setup & Run
+1. Open in Eclipse/STS as Maven project.
+2. Right-click `App.java` → Run As → Java Application.
+
+## Expected Output
+```
+=== Spring Dependency Injection - Skill 4 ===
+
+Student ID      : 101
+Student Name    : ram
+Academic Year   : 2026
+Email           : ram@klu.edu
+Phone Number    : 9876543210
+Course          : Spring Framework (6 months)
+```
+
+## Key Concepts
+| Injection Type     | Used For                        | XML Tag           |
+|--------------------|---------------------------------|-------------------|
+| Constructor        | studentId, name, year, courseName | `<constructor-arg>` |
+| Setter             | course (ref), email, phone      | `<property>`      |
+
+## GitHub Push Commands
+```bash
+git init
+git add .
+git commit -m "Skill 4: Spring Constructor and Setter Injection"
+git branch -M main
+git remote add origin https://github.com/your-username/spring-core-ioc.git
+git push -u origin main
+```
