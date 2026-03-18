@@ -1,0 +1,63 @@
+# Skill 2: Hibernate CRUD Operations
+
+## Overview
+Demonstrates CRUD operations using Hibernate ORM with MySQL.
+
+## Tech Stack
+- Java 11, Hibernate 6.4.4, MySQL 8, Maven
+
+## Setup
+1. Create MySQL database:
+   ```sql
+   CREATE DATABASE inventory_db;
+   ```
+2. Update `hibernate.cfg.xml` with your MySQL password.
+3. Run `App.java` as Java Application.
+
+## Project Structure
+```
+src/main/java/com/inventory/
+├── entity/Product.java       - JPA Entity with @GeneratedValue(IDENTITY)
+├── util/HibernateUtil.java   - SessionFactory singleton
+├── dao/ProductDAO.java       - CRUD operations
+└── main/App.java             - Entry point
+src/main/resources/
+└── hibernate.cfg.xml         - Hibernate configuration
+```
+
+## Expected Output
+```
+=== Hibernate CRUD Operations - Skill 2 ===
+--- INSERT Products ---
+Product saved: Laptop
+Product saved: Mouse
+Product saved: Keyboard
+--- RETRIEVE Product (id=1) ---
+Retrieved: Product{id=1, name='Laptop', ...}
+--- UPDATE Product (id=1) ---
+Product updated: id=1, newPrice=72000.0, newQty=8
+--- DELETE Product (id=2) ---
+Product deleted: id=2
+```
+
+## Viva Questions & Answers
+
+**Q1. What is ORM and why is it used?**
+ORM (Object Relational Mapping) maps Java objects to database tables, eliminating manual SQL and making code database-independent.
+
+**Q2. Which annotation marks a class as a JPA entity?**
+`@Entity`
+
+**Q3. Why must every entity have a primary key?**
+To uniquely identify each record for CRUD operations.
+
+**Q4. How do you update a record in Hibernate?**
+Fetch by ID, modify fields, call `session.merge()` inside a transaction.
+
+**Q5. Difference between get() and load()?**
+`get()` returns null if not found; `load()` returns a proxy and throws exception on access if not found.
+
+**ID Generation Strategies:**
+- `AUTO` - Hibernate decides (usually SEQUENCE)
+- `IDENTITY` - DB auto-increment column
+- `SEQUENCE` - DB sequence object
